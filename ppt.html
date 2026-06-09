@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Interactiva: Tailwind CSS & Diseño Atómico</title>
+    <!-- Tailwind CSS CDN para el renderizado del reproductor -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Urbanist y Azeret Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Urbanist', sans-serif;
+        }
+        .font-mono {
+            font-family: 'Azeret Mono', monospace;
+        }
+        /* Custom scrollbar para la lista de diapositivas */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- CONTENEDOR PRINCIPAL DEL REPRODUCTOR -->
+    <div class="flex flex-1 flex-col lg:flex-row h-screen overflow-hidden">
+        
+        <!-- SIDEBAR IZQUIERDO: ÍNDICE DE DIAPOSITIVAS -->
+        <aside class="w-full lg:w-80 bg-slate-900 text-white flex flex-col border-r border-slate-800 shrink-0">
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="font-bold text-lg text-slate-200">Índice de Clases</h2>
+                    <p class="text-xs text-slate-400 mt-1">Estructura & Tailwind CSS</p>
+                </div>
+                <span class="bg-[#ffb718] text-slate-950 font-extrabold text-xs px-2.5 py-1 rounded-full">
+                    12 Slides
+                </span>
+            </div>
+            
+            <!-- Lista Desplazable -->
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2" id="slide-menu">
+                <!-- Se inyecta dinámicamente -->
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950/50 text-xs text-center text-slate-400 flex items-center justify-center gap-2">
+                <span>Navega con</span>
+                <span class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 font-mono text-[10px] text-white">←</span>
+                <span>y</span>
+                <span class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 font-mono text-[10px] text-white">→</span>
+            </div>
+        </aside>
+
+        <!-- ESPACIO DE TRABAJO PRINCIPAL (REPRODUCTOR DE DIAPOSITIVAS) -->
+        <main class="flex-1 flex flex-col p-4 lg:p-8 justify-center items-center overflow-y-auto">
+            
+            <!-- MARCO DE LA DIAPOSITIVA (Estilo 4Geeks Academy con proporción 16:9 de alta fidelidad) -->
+            <div class="w-full max-w-6xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-300 relative min-h-[640px]">
+                
+                <!-- CABECERA DE LA DIAPOSITIVA (Color #ffb718) -->
+                <header class="bg-[#ffb718] px-6 lg:px-8 py-4 flex items-center justify-between shrink-0 border-b border-yellow-600/20">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs lg:text-sm font-extrabold tracking-widest text-slate-950 uppercase" id="slide-category">
+                            Configuración de Entornos
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-950 font-black tracking-tighter text-sm lg:text-base">
+                        <img src="logo4geeks.png" alt="Logo 4Geeks Academy" class="w-6 h-6" />                        
+                    </div>
+                </header>
+
+                <!-- CONTENIDO DE LA DIAPOSITIVA -->
+                <div class="flex-1 p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch overflow-y-auto">
+                    
+                    <!-- COLUMNA IZQUIERDA: INFORMACIÓN Y TEORÍA (6 cols) -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Indicador de número -->
+                            <div class="flex items-center gap-4">
+                                <div class="bg-sky-100 text-sky-500 font-extrabold text-2xl px-4 py-2 rounded-lg" id="slide-number-badge">
+                                    1.
+                                </div>
+                                <h1 class="text-2xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight" id="slide-title">
+                                    Instalación por medio de CDN
+                                </h1>
+                            </div>
+                            
+                            <!-- Línea amarilla decorativa corporativa -->
+                            <div class="w-24 h-1.5 bg-[#ffb718] rounded"></div>
+
+                            <!-- Descripción de la diapositiva -->
+                            <p class="text-slate-600 text-base lg:text-lg leading-relaxed" id="slide-description">
+                                La forma más rápida de prototipar y probar Tailwind CSS directamente en el navegador sin herramientas de compilación, agregando una sola etiqueta &lt;script&gt; en tu HTML.
+                            </p>
+                        </div>
+
+                        <!-- Bloque azul destacado "POR QUÉ IMPORTA CON IA" -->
+                        <div class="border-l-4 border-blue-600 bg-blue-50/50 p-5 rounded-r-xl shadow-sm transition-all duration-300">
+                            <h4 class="text-blue-700 font-extrabold text-xs tracking-wider uppercase mb-1.5 flex items-center gap-2">
+                                <i class="fa-solid fa-brain"></i> Por qué importa con IA:
+                            </h4>
+                            <p class="text-slate-700 text-sm lg:text-sm leading-relaxed font-medium" id="slide-ia-explanation">
+                                El uso del CDN permite a los agentes de IA generar prototipos funcionales de inmediato en cualquier editor en línea, facilitando la creación de demos y pruebas de concepto rápidas sin configuraciones complejas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: SIMULADOR INTERACTIVO / GRÁFICO (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between h-full shadow-inner min-h-[360px]" id="interactive-card-container">
+                            <!-- Se inyecta la interactividad dinámicamente según la slide activa -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTROLES INFERIORES -->
+                <footer class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                    <button class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition-colors flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none" id="btn-prev">
+                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                    </button>
+                    
+                    <span class="text-slate-500 font-mono text-xs font-bold" id="slide-progress">
+                        Slide 1 de 12
+                    </span>
+
+                    <button class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none" id="btn-next">
+                        Siguiente <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- CORE SCRIPT CON DATOS Y LÓGICA DE INTERACCIÓN -->
+    <script>
+        // Datos de las 12 diapositivas reestructuradas
+        const slidesData = [
+            {
+                number: 1,
+                category: "Configuración de Entornos",
+                title: "Instalación por medio de CDN",
+                description: 'La forma más rápida de prototipar y probar Tailwind CSS directamente en el navegador sin herramientas de compilación, agregando una sola etiqueta <script> en tu HTML.',
+                ia: 'El uso del CDN permite a los agentes de IA generar prototipos funcionales de inmediato en cualquier editor en línea, facilitando la creación de demos y pruebas de concepto rápidas sin configuraciones complejas.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Simulador de CDN</h3>
+                                <div class="flex gap-2 mb-3">
+                                    <button onclick="toggleCdnState(true)" id="btn-cdn-on" class="flex-1 py-1.5 rounded-md text-center bg-emerald-600 text-white font-bold text-xs shadow-sm transition-all cursor-pointer">Activar CDN</button>
+                                    <button onclick="toggleCdnState(false)" id="btn-cdn-off" class="flex-1 py-1.5 rounded-md text-center bg-slate-200 text-slate-600 font-bold text-xs transition-all cursor-pointer">Desactivar CDN</button>
+                                </div>
+                            </div>
+
+                            <!-- Simulación del HTML con el script inyectado -->
+                            <div class="bg-slate-900 rounded-lg p-3 font-mono text-[10px] text-white border border-slate-800 transition-all" id="cdn-code-preview">
+                                &lt;<span class="text-pink-400">script</span> <span class="text-yellow-400">src</span>=<span class="text-green-400">"https://cdn.tailwindcss.com"</span>&gt;&lt;/<span class="text-pink-400">script</span>&gt;
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-6 flex-1 relative overflow-hidden min-h-[140px]">
+                                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-3" id="cdn-status-badge">Estado: CDN Conectado</span>
+                                
+                                <!-- Tarjeta Objetivo que sufrirá el cambio visual drástico -->
+                                <div id="cdn-preview-target" class="bg-[#ffb718] text-slate-950 font-extrabold p-4 rounded-xl shadow-lg transition-all duration-300 text-center w-full max-w-[220px]">
+                                    <i class="fa-solid fa-bolt mb-1 text-lg"></i>
+                                    <p class="text-sm">Tarjeta con Tailwind</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    window.toggleCdnState = (isActive) => {
+                        const btnOn = document.getElementById('btn-cdn-on');
+                        const btnOff = document.getElementById('btn-cdn-off');
+                        const target = document.getElementById('cdn-preview-target');
+                        const code = document.getElementById('cdn-code-preview');
+                        const badge = document.getElementById('cdn-status-badge');
+                        
+                        if (isActive) {
+                            btnOn.className = "flex-1 py-1.5 rounded-md text-center bg-emerald-600 text-white font-bold text-xs shadow-sm transition-all cursor-pointer";
+                            btnOff.className = "flex-1 py-1.5 rounded-md text-center bg-slate-200 text-slate-600 font-bold text-xs transition-all cursor-pointer";
+                            
+                            target.className = "bg-[#ffb718] text-slate-950 font-extrabold p-4 rounded-xl shadow-lg transition-all duration-300 text-center w-full max-w-[220px]";
+                            target.removeAttribute('style'); // Borrar estilos en línea manuales
+                            target.innerHTML = `<i class="fa-solid fa-bolt mb-1 text-lg"></i><p class="text-sm">Tarjeta con Tailwind</p>`;
+                            
+                            code.innerHTML = `&lt;<span class="text-pink-400">script</span> <span class="text-yellow-400">src</span>=<span class="text-green-400">"https://cdn.tailwindcss.com"</span>&gt;&lt;/<span class="text-pink-400">script</span>&gt;`;
+                            code.classList.remove('opacity-40');
+                            badge.innerText = "Estado: CDN Conectado";
+                            badge.className = "text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-3";
+                        } else {
+                            btnOn.className = "flex-1 py-1.5 rounded-md text-center bg-slate-200 text-slate-600 font-bold text-xs transition-all cursor-pointer";
+                            btnOff.className = "flex-1 py-1.5 rounded-md text-center bg-red-600 text-white font-bold text-xs shadow-sm transition-all cursor-pointer";
+                            
+                            // Forzamos al elemento a resetear todas sus propiedades y simular un look crudo del navegador
+                            target.className = ""; 
+                            target.style.all = "unset";
+                            target.style.display = "block";
+                            target.style.fontFamily = "Times New Roman, serif";
+                            target.style.fontSize = "14px";
+                            target.style.color = "black";
+                            target.style.border = "1px solid black";
+                            target.style.padding = "4px";
+                            target.style.width = "100%";
+                            target.style.maxWidth = "220px";
+                            target.style.textAlign = "center";
+                            target.innerHTML = `Tarjeta con Tailwind (Sin Estilo)`;
+                            
+                            code.innerHTML = `<span class="text-slate-500">&lt;!-- script CDN comentado o ausente --&gt;</span>`;
+                            code.classList.add('opacity-40');
+                            badge.innerText = "Estado: CDN Desconectado";
+                            badge.className = "text-[10px] font-bold text-red-500 uppercase tracking-widest mb-3";
+                        }
+                    };
+                }
+            },
+            {
+                number: 2,
+                category: "Fundamentos de Tailwind CSS",
+                title: 'Concepto "Utility-First"',
+                description: 'Diseña aplicando micro-clases directamente en el HTML (como bg-blue-500, p-4, rounded) en lugar de inventar nombres de clases abstractas como .tarjeta-usuario. Tu HTML se vuelve el centro del diseño.',
+                ia: 'Al no depender de nombres de clases personalizados o arbitrarios, las herramientas de generación de código como Copilot o ChatGPT pueden predecir, autocompletar y replicar tus estilos basándose en un estándar global, eliminando errores de herencia o especificidad CSS.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Simulador de Código</h3>
+                                <div class="flex bg-slate-200 rounded-lg p-1 text-xs font-bold mb-3">
+                                    <button onclick="changeStyleView('trad')" id="tab-trad" class="flex-1 py-1.5 rounded-md text-center bg-white text-slate-950 shadow-sm transition-all">Tradicional</button>
+                                    <button onclick="changeStyleView('tailwind')" id="tab-tailwind" class="flex-1 py-1.5 rounded-md text-center text-slate-600 transition-all">Tailwind CSS</button>
+                                </div>
+                                <div class="bg-slate-900 rounded-lg p-3 font-mono text-xs text-white overflow-x-auto border border-slate-800" id="code-box">
+                                    <span class="text-sky-400">.btn-action</span> {<br>
+                                    &nbsp;&nbsp;<span class="text-yellow-400">background-color</span>: <span class="text-green-400">#3b82f6</span>;<br>
+                                    &nbsp;&nbsp;<span class="text-yellow-400">padding</span>: <span class="text-green-400">16px</span>;<br>
+                                    &nbsp;&nbsp;<span class="text-yellow-400">border-radius</span>: <span class="text-green-400">8px</span>;<br>
+                                    }
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-slate-200/60 shadow-sm flex-1">
+                                <span class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-widest">Resultado Visual</span>
+                                <button id="preview-btn" class="bg-blue-500 text-white font-bold rounded-lg transition-all duration-300" style="padding: 16px; border-radius: 8px;">
+                                    Botón de Acción
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    window.changeStyleView = (type) => {
+                        const tabTrad = document.getElementById('tab-trad');
+                        const tabTailwind = document.getElementById('tab-tailwind');
+                        const codeBox = document.getElementById('code-box');
+                        const previewBtn = document.getElementById('preview-btn');
+                        
+                        if (type === 'trad') {
+                            tabTrad.className = "flex-1 py-1.5 rounded-md text-center bg-white text-slate-950 shadow-sm transition-all";
+                            tabTailwind.className = "flex-1 py-1.5 rounded-md text-center text-slate-600 transition-all";
+                            codeBox.innerHTML = `
+                                <span class="text-sky-400">.btn-action</span> {<br>
+                                &nbsp;&nbsp;<span class="text-yellow-400">background-color</span>: <span class="text-green-400">#3b82f6</span>;<br>
+                                &nbsp;&nbsp;<span class="text-yellow-400">padding</span>: <span class="text-green-400">16px</span>;<br>
+                                &nbsp;&nbsp;<span class="text-yellow-400">border-radius</span>: <span class="text-green-400">8px</span>;<br>
+                                }
+                            `;
+                            previewBtn.className = "bg-blue-500 text-white font-bold rounded-lg transition-all duration-300";
+                            previewBtn.style = "padding: 16px; border-radius: 8px;";
+                        } else {
+                            tabTrad.className = "flex-1 py-1.5 rounded-md text-center text-slate-600 transition-all";
+                            tabTailwind.className = "flex-1 py-1.5 rounded-md text-center bg-white text-slate-950 shadow-sm transition-all";
+                            codeBox.innerHTML = `
+                                <span class="text-slate-400">&lt;</span><span class="text-pink-400">button</span> 
+                                <span class="text-yellow-400">class</span>=<span class="text-green-400">"bg-blue-500 p-4 rounded-lg"</span><span class="text-slate-400">&gt;</span>
+                            `;
+                            previewBtn.removeAttribute('style');
+                            previewBtn.className = "bg-blue-500 p-4 rounded-lg text-white font-bold transition-all duration-300 hover:scale-105";
+                        }
+                    };
+                }
+            },
+            {
+                number: 3,
+                category: "Fundamentos de Tailwind CSS",
+                title: "El Sistema y la Escala",
+                description: 'Tailwind limita tus opciones a una escala matemática estricta (multiplicadores de 4px para espaciados y tonos de 50 a 950 para colores). Se acabó el uso de "números mágicos" o valores aleatorios en el CSS.',
+                ia: 'Una escala matemática finita reduce la complejidad y las "alucinaciones" de la IA al sugerir interfaces. Es mucho más probable que un modelo genere un diseño armónico si solo tiene 10 opciones de espaciado predefinidas en lugar de infinitos píxeles.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Ajuste de Padding Escala</h3>
+                                <div class="bg-slate-200 p-4 rounded-xl flex items-center justify-between gap-4">
+                                    <input type="range" min="0" max="5" value="2" id="scale-slider" class="w-full accent-blue-600 cursor-pointer" oninput="updateScalePreview()">
+                                    <span class="font-mono font-bold text-blue-600 text-sm whitespace-nowrap" id="scale-class">p-2</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="bg-blue-100 border-2 border-dashed border-blue-400 transition-all duration-300" id="scale-outer-box" style="padding: 8px;">
+                                    <div class="bg-blue-600 text-white font-bold text-xs p-4 rounded shadow-sm text-center">
+                                        Contenido
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-xs font-bold text-slate-400 text-center" id="scale-pixels">
+                                    Padding: 8px (Equivalente a p-2)
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    window.updateScalePreview = () => {
+                        const slider = document.getElementById('scale-slider');
+                        const scaleClass = document.getElementById('scale-class');
+                        const outerBox = document.getElementById('scale-outer-box');
+                        const scalePixels = document.getElementById('scale-pixels');
+                        
+                        const values = [
+                            { class: "p-0", px: 0 },
+                            { class: "p-1", px: 4 },
+                            { class: "p-2", px: 8 },
+                            { class: "p-4", px: 16 },
+                            { class: "p-6", px: 24 },
+                            { class: "p-8", px: 32 }
+                        ];
+                        
+                        const current = values[slider.value];
+                        scaleClass.innerText = current.class;
+                        outerBox.style.padding = `${current.px}px`;
+                        scalePixels.innerText = `Padding real: ${current.px}px (Equivalente a ${current.class})`;
+                    };
+                }
+            },
+            {
+                number: 4,
+                category: "Responsive Design",
+                title: 'Enfoque "Mobile-First"',
+                description: 'Toda clase sin prefijo aplica automáticamente a pantallas de celulares. Los estilos para pantallas más grandes se construyen de forma progresiva usando prefijos como sm:, md:, o lg:.',
+                ia: 'Los agentes autónomos encargados de hacer auditorías visuales o pruebas de software pueden validar la consistencia responsiva analizando únicamente los prefijos del HTML, facilitando el testeo automático en múltiples pantallas.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Simulador de Breakpoints</h3>
+                                <div class="grid grid-cols-3 gap-1 bg-slate-200 p-1 rounded-lg text-xs font-bold">
+                                    <button onclick="resizeMockup('mobile')" id="btn-bp-mob" class="py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all">Mobile</button>
+                                    <button onclick="resizeMockup('tablet')" id="btn-bp-tab" class="py-1.5 rounded-md text-center text-slate-600 transition-all">Tablet (md:)</button>
+                                    <button onclick="resizeMockup('desktop')" id="btn-bp-desk" class="py-1.5 rounded-md text-center text-slate-600 transition-all">Laptop (lg:)</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1 overflow-hidden">
+                                <div class="bg-slate-100 border border-slate-200 rounded-lg p-3 transition-all duration-300 w-[160px]" id="mockup-frame">
+                                    <div class="grid gap-2" id="mockup-grid">
+                                        <div class="bg-blue-500 h-10 rounded flex items-center justify-center text-[10px] text-white font-bold">Tarjeta 1</div>
+                                        <div class="bg-emerald-500 h-10 rounded flex items-center justify-center text-[10px] text-white font-bold">Tarjeta 2</div>
+                                        <div class="bg-amber-500 h-10 rounded flex items-center justify-center text-[10px] text-white font-bold">Tarjeta 3</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-blue-600 mt-4 bg-blue-50 px-2 py-1 rounded" id="bp-code-label">grid grid-cols-1</span>
+                            </div>
+                        </div>
+                    `;
+                    window.resizeMockup = (device) => {
+                        const frame = document.getElementById('mockup-frame');
+                        const grid = document.getElementById('mockup-grid');
+                        const label = document.getElementById('bp-code-label');
+                        const btnMob = document.getElementById('btn-bp-mob');
+                        const btnTab = document.getElementById('btn-bp-tab');
+                        const btnDesk = document.getElementById('btn-bp-desk');
+                        
+                        btnMob.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnTab.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnDesk.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+
+                        if (device === 'mobile') {
+                            btnMob.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            frame.style.width = '160px';
+                            grid.className = "grid grid-cols-1 gap-2";
+                            label.innerText = 'grid-cols-1';
+                        } else if (device === 'tablet') {
+                            btnTab.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            frame.style.width = '240px';
+                            grid.className = "grid grid-cols-2 gap-2";
+                            label.innerText = 'grid-cols-1 md:grid-cols-2';
+                        } else {
+                            btnDesk.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            frame.style.width = '100%';
+                            grid.className = "grid grid-cols-3 gap-2";
+                            label.innerText = 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+                        }
+                    };
+                }
+            },
+            {
+                number: 5,
+                category: "Estructura y Layout",
+                title: "Flexbox y Grid Dominan",
+                description: 'Olvídate de los posicionamientos complejos o flotados antiguos. El 99% de las estructuras en Tailwind se resuelven combinando clases nativas de Flexbox (flex, items-center) y CSS Grid (grid, grid-cols-3).',
+                ia: 'Al reducir la maquetación a estructuras de grillas estandarizadas, la IA puede interpretar instantáneamente las coordenadas espaciales de tu aplicación, facilitando la conversión automática de bocetos de Figma a código limpio.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Selector de Layout</h3>
+                                <div class="grid grid-cols-2 gap-1 bg-slate-200 p-1 rounded-lg text-xs font-bold">
+                                    <button onclick="toggleLayout('flex')" id="btn-ly-flex" class="py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all">Flexbox Row</button>
+                                    <button onclick="toggleLayout('grid')" id="btn-ly-grid" class="py-1.5 rounded-md text-center text-slate-600 transition-all">CSS Grid (3 cols)</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="w-full bg-slate-50 border border-slate-200 p-4 rounded-lg flex gap-2 justify-between items-center transition-all duration-300" id="layout-preview-box">
+                                    <div class="bg-blue-500 w-12 h-12 rounded flex items-center justify-center text-white font-bold text-sm shadow-md">A</div>
+                                    <div class="bg-indigo-500 w-12 h-12 rounded flex items-center justify-center text-white font-bold text-sm shadow-md">B</div>
+                                    <div class="bg-purple-500 w-12 h-12 rounded flex items-center justify-center text-white font-bold text-sm shadow-md">C</div>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-blue-600 mt-4 bg-blue-50 px-2.5 py-1 rounded" id="layout-class-label">flex justify-between items-center</span>
+                            </div>
+                        </div>
+                    `;
+                    window.toggleLayout = (type) => {
+                        const preview = document.getElementById('layout-preview-box');
+                        const label = document.getElementById('layout-class-label');
+                        const btnFlex = document.getElementById('btn-ly-flex');
+                        const btnGrid = document.getElementById('btn-ly-grid');
+
+                        btnFlex.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnGrid.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+
+                        if (type === 'flex') {
+                            btnFlex.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            preview.className = "w-full bg-slate-50 border border-slate-200 p-4 rounded-lg flex gap-2 justify-between items-center transition-all duration-300";
+                            label.innerText = "flex justify-between items-center";
+                        } else {
+                            btnGrid.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            preview.className = "w-full bg-slate-50 border border-slate-200 p-4 rounded-lg grid grid-cols-3 gap-3 transition-all duration-300";
+                            label.innerText = "grid grid-cols-3 gap-3";
+                        }
+                    };
+                }
+            },
+            {
+                number: 6,
+                category: "Interactividad Básica",
+                title: "Manejo de Estados",
+                description: 'Añadir interactividad es tan fácil como anteponer el estado deseado seguido de dos puntos a cualquier clase de utilidad (por ejemplo: hover:bg-blue-700 o focus:ring).',
+                ia: 'Permite a la IA inferir el comportamiento interactivo de un componente directamente leyendo el HTML. No necesita buscar scripts pesados de JavaScript para entender qué pasará cuando el usuario interactúe.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Área de Pruebas (Interactiva)</h3>
+                                <p class="text-xs text-slate-400 mb-2">Interactúa con el botón para observar los estados.</p>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <button class="bg-blue-500 hover:bg-blue-700 active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300 text-white font-extrabold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 cursor-pointer" id="interactive-state-btn" tabindex="0">
+                                    ¡Pruébame aquí!
+                                </button>
+
+                                <div class="mt-6 w-full space-y-2 text-xs font-bold text-slate-500">
+                                    <div class="flex items-center gap-2" id="state-normal-badge">
+                                        <i class="fa-solid fa-circle text-blue-500"></i> Clase base: bg-blue-500
+                                    </div>
+                                    <div class="flex items-center gap-2" id="state-hover-badge">
+                                        <i class="fa-solid fa-circle text-slate-300"></i> Hover (Mouse encima): hover:bg-blue-700
+                                    </div>
+                                    <div class="flex items-center gap-2" id="state-active-badge">
+                                        <i class="fa-solid fa-circle text-slate-300"></i> Active (Clic sostenido): active:scale-95
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    const btn = document.getElementById('interactive-state-btn');
+                    const hoverBadge = document.getElementById('state-hover-badge');
+                    const activeBadge = document.getElementById('state-active-badge');
+
+                    btn.addEventListener('mouseenter', () => {
+                        hoverBadge.innerHTML = `<i class="fa-solid fa-circle text-green-500"></i> <span class="text-green-600">Hover Activo: hover:bg-blue-700</span>`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        hoverBadge.innerHTML = `<i class="fa-solid fa-circle text-slate-300"></i> Hover (Mouse encima): hover:bg-blue-700`;
+                    });
+                    btn.addEventListener('mousedown', () => {
+                        activeBadge.innerHTML = `<i class="fa-solid fa-circle text-green-500"></i> <span class="text-green-600">Active Activo: active:scale-95</span>`;
+                    });
+                    btn.addEventListener('mouseup', () => {
+                        activeBadge.innerHTML = `<i class="fa-solid fa-circle text-slate-300"></i> Active (Clic sostenido): active:scale-95`;
+                    });
+                }
+            },
+            {
+                number: 7,
+                category: "Flexibilidad y Excepciones",
+                title: "Valores Arbitrarios",
+                description: 'Cuando el diseño exige una medida milimétrica exacta que no está en la escala, Tailwind permite usar corchetes [...] para generar la clase al vuelo (ej: w-[315px]).',
+                ia: 'Si un elemento de diseño rompe la norma del sistema de diseño, basta con darle una instrucción directa a la IA como: "asigna un fondo exacto con este código hexadecimal", y la IA sabrá usar los corchetes sin romper el flujo de trabajo.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Ingresa tu valor arbitrario</h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-500 block mb-1">Ancho (ej: 220px, 100%):</label>
+                                        <input type="text" value="180px" id="arbitrary-width" class="bg-white border border-slate-200 rounded-lg p-2 text-xs font-mono font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full" oninput="applyArbitrary()">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-500 block mb-1">Color fondo Hexadecimal:</label>
+                                        <input type="text" value="#ffb718" id="arbitrary-color" class="bg-white border border-slate-200 rounded-lg p-2 text-xs font-mono font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full" oninput="applyArbitrary()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="transition-all duration-300 h-16 rounded-xl flex items-center justify-center text-slate-950 font-black text-xs shadow-md border border-slate-900/10" id="arbitrary-box" style="width: 180px; background-color: #ffb718;">
+                                    ¡Generado al vuelo!
+                                </div>
+                                <div class="mt-4 text-xs font-mono font-bold text-blue-600 text-center" id="arbitrary-class-code">
+                                    w-[180px] bg-[#ffb718]
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    window.applyArbitrary = () => {
+                        const widthInp = document.getElementById('arbitrary-width').value;
+                        const colorInp = document.getElementById('arbitrary-color').value;
+                        const box = document.getElementById('arbitrary-box');
+                        const code = document.getElementById('arbitrary-class-code');
+                        
+                        box.style.width = widthInp;
+                        box.style.backgroundColor = colorInp;
+                        code.innerText = `w-[${widthInp}] bg-[${colorInp}]`;
+                    };
+                }
+            },
+            {
+                number: 8,
+                category: "Personalización de Entornos",
+                title: "Personalización del Tema",
+                description: 'El archivo tailwind.config.js permite extender el framework para añadir los colores de marca, fuentes o reglas específicas de tu empresa, manteniendo el control del sistema de diseño.',
+                ia: 'Al alimentar a tu agente de IA o Copilot con tu archivo de configuración corporativo, este aprenderá las reglas exactas de tu marca y generará código usando tus colores personalizados en lugar de los genéricos.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Colores del Tema Config</h3>
+                                <div class="flex gap-2">
+                                    <button onclick="changeThemeBrand('#ffb718', 'yellow-brand')" class="w-8 h-8 rounded-full border border-slate-300 focus:ring-2 focus:ring-blue-500 cursor-pointer" style="background-color: #ffb718;"></button>
+                                    <button onclick="changeThemeBrand('#38bdf8', 'sky-brand')" class="w-8 h-8 rounded-full border border-slate-300 focus:ring-2 focus:ring-blue-500 cursor-pointer" style="background-color: #38bdf8;"></button>
+                                    <button onclick="changeThemeBrand('#ec4899', 'pink-brand')" class="w-8 h-8 rounded-full border border-slate-300 focus:ring-2 focus:ring-blue-500 cursor-pointer" style="background-color: #ec4899;"></button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 rounded-lg p-3 font-mono text-[10px] text-white border border-slate-800">
+                                <span class="text-pink-400">colors</span>: {<br>
+                                &nbsp;&nbsp;<span class="text-sky-400">brand</span>: <span class="text-green-400" id="config-color-text">"#ffb718"</span><br>
+                                }
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4">
+                                <button class="text-slate-950 font-extrabold px-6 py-2.5 rounded-lg shadow-md transition-all duration-300" id="theme-preview-btn" style="background-color: #ffb718;">
+                                    Botón Corporativo (.bg-brand)
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    window.changeThemeBrand = (hex, name) => {
+                        const previewBtn = document.getElementById('theme-preview-btn');
+                        const text = document.getElementById('config-color-text');
+                        
+                        text.innerText = `"${hex}"`;
+                        previewBtn.style.backgroundColor = hex;
+                        
+                        if (hex === '#38bdf8') {
+                            previewBtn.className = "text-white font-extrabold px-6 py-2.5 rounded-lg shadow-md transition-all duration-300";
+                        } else if (hex === '#ec4899') {
+                            previewBtn.className = "text-white font-extrabold px-6 py-2.5 rounded-lg shadow-md transition-all duration-300";
+                        } else {
+                            previewBtn.className = "text-slate-950 font-extrabold px-6 py-2.5 rounded-lg shadow-md transition-all duration-300";
+                        }
+                    };
+                }
+            },
+            {
+                number: 9,
+                category: "Productividad del Desarrollador",
+                title: "No Memorices Clases",
+                description: 'La curva de aprendizaje de Tailwind no se basa en aprenderse de memoria miles de palabras, sino en apoyarse en la documentación oficial y en la extensión Tailwind CSS IntelliSense de VS Code.',
+                ia: 'Las herramientas de autocompletado predictivo actúan como copilotos en tiempo real. Al escribir las primeras letras, la IA entiende tu intención arquitectónica y te sugiere la clase exacta que necesitas según el contexto.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-1">Simulador IntelliSense</h3>
+                                <p class="text-xs text-slate-400">Prueba escribir "flex", "bg" o "rounded" abajo.</p>
+                            </div>
+
+                            <div class="relative">
+                                <input type="text" id="intellisense-input" placeholder="Comienza a escribir..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" oninput="showSuggestions()">
+                                
+                                <div class="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden hidden z-10 text-xs" id="suggestions-box">
+                                    <!-- Propuestas sugeridas -->
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="transition-all duration-300 p-4 border border-slate-200 rounded text-center text-xs font-bold text-slate-600" id="intellisense-target">
+                                    Elemento Objetivo
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    const db = [
+                        { text: 'flex', desc: 'display: flex', action: (el) => { el.className = "flex gap-2 p-4 bg-slate-100 rounded border border-slate-300 text-xs font-bold text-slate-600"; el.innerHTML = "<div>1</div><div>2</div>"; } },
+                        { text: 'bg-red-500', desc: 'background-color: #ef4444', action: (el) => { el.style.backgroundColor = '#ef4444'; el.style.color = 'white'; el.innerText = 'Fondo Rojo'; } },
+                        { text: 'rounded-full', desc: 'border-radius: 9999px', action: (el) => { el.style.borderRadius = '9999px'; el.style.padding = '12px 24px'; } },
+                        { text: 'shadow-2xl', desc: 'box-shadow: 0 25px 50px', action: (el) => { el.className = "p-4 bg-white rounded shadow-2xl text-xs font-bold text-slate-600"; el.innerText = 'Sombra Elevada'; } }
+                    ];
+
+                    window.showSuggestions = () => {
+                        const input = document.getElementById('intellisense-input').value.toLowerCase();
+                        const box = document.getElementById('suggestions-box');
+                        
+                        if (!input) {
+                            box.classList.add('hidden');
+                            return;
+                        }
+
+                        const filtered = db.filter(item => item.text.includes(input));
+                        if (filtered.length > 0) {
+                            box.classList.remove('hidden');
+                            box.innerHTML = filtered.map(item => `
+                                <div onclick="selectSuggestion('${item.text}')" class="p-2 hover:bg-slate-100 cursor-pointer border-b border-slate-100 flex justify-between font-mono">
+                                    <span class="font-bold text-blue-600">${item.text}</span>
+                                    <span class="text-slate-400 text-[10px]">${item.desc}</span>
+                                </div>
+                            `).join('');
+                        } else {
+                            box.classList.add('hidden');
+                        }
+                    };
+
+                    window.selectSuggestion = (val) => {
+                        const input = document.getElementById('intellisense-input');
+                        const box = document.getElementById('suggestions-box');
+                        const target = document.getElementById('intellisense-target');
+                        
+                        input.value = val;
+                        box.classList.add('hidden');
+                        
+                        const match = db.find(item => item.text === val);
+                        if (match) {
+                            target.style = ""; // Limpiar estilos anteriores
+                            match.action(target);
+                        }
+                    };
+                }
+            },
+            {
+                number: 10,
+                category: "Arquitectura de Código",
+                title: "Evitar Duplicar Código",
+                description: 'Escribir cadenas largas de clases repetidas en diez botones diferentes es una mala práctica. La solución es encapsular ese HTML y sus utilidades dentro de componentes reutilizables (como en React) o usar la directiva @apply.',
+                ia: 'Menos líneas de código repetidas significan menos consumo de tokens y menor probabilidad de errores. La IA trabaja de forma óptima cuando diseña bajo el concepto de una "única fuente de verdad" para cada componente.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Refactorización</h3>
+                                <div class="grid grid-cols-2 gap-1 bg-slate-200 p-1 rounded-lg text-xs font-bold mb-3">
+                                    <button onclick="toggleRefactor('duplicado')" id="btn-rf-dup" class="py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all">Duplicado</button>
+                                    <button onclick="toggleRefactor('componente')" id="btn-rf-comp" class="py-1.5 rounded-md text-center text-slate-600 transition-all">Componente</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 rounded-lg p-3 font-mono text-[10px] text-white border border-slate-800" id="refactor-code">
+                                &lt;button class="bg-blue-500 p-2..."&gt;A&lt;/button&gt;<br>
+                                &lt;button class="bg-blue-500 p-2..."&gt;B&lt;/button&gt;<br>
+                                &lt;button class="bg-blue-500 p-2..."&gt;C&lt;/button&gt;
+                            </div>
+
+                            <div class="flex items-center justify-center bg-white border border-slate-200 p-4 rounded-xl flex-1 gap-2" id="refactor-preview">
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">A</button>
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">B</button>
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">C</button>
+                            </div>
+                        </div>
+                    `;
+                    window.toggleRefactor = (type) => {
+                        const code = document.getElementById('refactor-code');
+                        const preview = document.getElementById('refactor-preview');
+                        const btnDup = document.getElementById('btn-rf-dup');
+                        const btnComp = document.getElementById('btn-rf-comp');
+
+                        btnDup.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnComp.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+
+                        if (type === 'duplicado') {
+                            btnDup.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            code.innerHTML = `
+                                &lt;button class="bg-blue-500 p-2..."&gt;A&lt;/button&gt;<br>
+                                &lt;button class="bg-blue-500 p-2..."&gt;B&lt;/button&gt;<br>
+                                &lt;button class="bg-blue-500 p-2..."&gt;C&lt;/button&gt;
+                            `;
+                            preview.innerHTML = `
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">A</button>
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">B</button>
+                                <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow">C</button>
+                            `;
+                        } else {
+                            btnComp.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            code.innerHTML = `
+                                <span class="text-sky-400">const</span> Button = ({ label }) => (<br>
+                                &nbsp;&nbsp;&lt;<span class="text-pink-400">button</span> class="bg-blue-500 p-2..."&gt;{label}&lt;/<span class="text-pink-400">button</span>&gt;<br>
+                                );
+                            `;
+                            preview.innerHTML = `
+                                <div class="text-xs font-bold text-slate-500 flex flex-col items-center">
+                                    <div class="flex gap-2">
+                                        <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow hover:scale-105 transition-all">A</button>
+                                        <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow hover:scale-105 transition-all">B</button>
+                                        <button class="bg-blue-500 text-white font-bold p-2 text-xs rounded shadow hover:scale-105 transition-all">C</button>
+                                    </div>
+                                    <span class="mt-2 text-[10px] text-green-500">✓ Componente modularizado</span>
+                                </div>
+                            `;
+                        }
+                    };
+                }
+            },
+            {
+                number: 11,
+                category: "Rendimiento y Optimización",
+                title: "Motor Just-In-Time (JIT)",
+                description: 'Tailwind escanea tus archivos en tiempo real y solo genera el código CSS de las clases que encuentra escritas. Si borras una clase del HTML, esta desaparece del CSS final de forma inmediata.',
+                ia: 'Evita que el código generado por la IA sufra de "sobrepeso" o acumule estilos basura. Todo código que la IA escriba será compilado limpiamente por el motor JIT, garantizando velocidades de carga ultrarrápidas.',
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Simulador de Peso CSS</h3>
+                                <p class="text-xs text-slate-400 mb-3">Enciende clases para ver cómo se añade solo ese peso.</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                    <button onclick="toggleJitClass('bg-red', 12)" id="btn-jit-1" class="p-2 border border-slate-200 rounded-lg text-slate-600 bg-white transition-all">+ bg-red-500</button>
+                                    <button onclick="toggleJitClass('shadow', 18)" id="btn-jit-2" class="p-2 border border-slate-200 rounded-lg text-slate-600 bg-white transition-all">+ shadow-xl</button>
+                                    <button onclick="toggleJitClass('rounded', 8)" id="btn-jit-3" class="p-2 border border-slate-200 rounded-lg text-slate-600 bg-white transition-all">+ rounded-lg</button>
+                                    <button onclick="toggleJitClass('font', 10)" id="btn-jit-4" class="p-2 border border-slate-200 rounded-lg text-slate-600 bg-white transition-all">+ font-black</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="transition-all duration-300 p-4 text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 rounded" id="jit-target">
+                                    Vista Previa
+                                </div>
+                                <div class="mt-4 font-mono font-bold text-blue-600 text-xs" id="jit-weight-text">
+                                    Archivo final CSS: 0 Bytes
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    let currentWeight = 0;
+                    const activeClasses = { bg: false, shadow: false, rounded: false, font: false };
+
+                    window.toggleJitClass = (type, weight) => {
+                        const target = document.getElementById('jit-target');
+                        const text = document.getElementById('jit-weight-text');
+                        const btn1 = document.getElementById('btn-jit-1');
+                        const btn2 = document.getElementById('btn-jit-2');
+                        const btn3 = document.getElementById('btn-jit-3');
+                        const btn4 = document.getElementById('btn-jit-4');
+
+                        if (type === 'bg-red') {
+                            activeClasses.bg = !activeClasses.bg;
+                            currentWeight += activeClasses.bg ? weight : -weight;
+                            btn1.className = activeClasses.bg ? "p-2 border-2 border-red-500 rounded-lg text-red-500 font-black bg-red-50" : "p-2 border border-slate-200 rounded-lg text-slate-600 bg-white";
+                        } else if (type === 'shadow') {
+                            activeClasses.shadow = !activeClasses.shadow;
+                            currentWeight += activeClasses.shadow ? weight : -weight;
+                            btn2.className = activeClasses.shadow ? "p-2 border-2 border-indigo-500 rounded-lg text-indigo-500 font-black bg-indigo-50" : "p-2 border border-slate-200 rounded-lg text-slate-600 bg-white";
+                        } else if (type === 'rounded') {
+                            activeClasses.rounded = !activeClasses.rounded;
+                            currentWeight += activeClasses.rounded ? weight : -weight;
+                            btn3.className = activeClasses.rounded ? "p-2 border-2 border-emerald-500 rounded-lg text-emerald-500 font-black bg-emerald-50" : "p-2 border border-slate-200 rounded-lg text-slate-600 bg-white";
+                        } else if (type === 'font') {
+                            activeClasses.font = !activeClasses.font;
+                            currentWeight += activeClasses.font ? weight : -weight;
+                            btn4.className = activeClasses.font ? "p-2 border-2 border-amber-500 rounded-lg text-amber-500 font-black bg-amber-50" : "p-2 border border-slate-200 rounded-lg text-slate-600 bg-white";
+                        }
+
+                        let classes = "transition-all duration-300 p-4 text-xs ";
+                        classes += activeClasses.bg ? "bg-red-500 text-white " : "bg-slate-100 text-slate-700 ";
+                        classes += activeClasses.shadow ? "shadow-2xl " : "";
+                        classes += activeClasses.rounded ? "rounded-xl " : "rounded-none ";
+                        classes += activeClasses.font ? "font-black uppercase tracking-widest " : "font-normal ";
+                        
+                        target.className = classes;
+                        text.innerText = `Archivo final CSS: ${currentWeight} Bytes (Solo compila lo usado)`;
+                    };
+                }
+            },
+            {
+                number: 12,
+                category: "Metodologías de Diseño Modular",
+                title: "Diseño Atómico",
+                description: "Metodología que organiza las interfaces en un sistema jerárquico de 5 niveles inspirados en la química: Átomos (botones/inputs), Moléculas (formularios), Organismos (headers/footers), Plantillas (layouts) y Páginas (contenido real).",
+                ia: "Los modelos de lenguaje entienden a la perfección las jerarquías lógicas. Al estructurar tus componentes bajo la filosofía del Diseño Atómico, puedes ordenarle a la IA: 'Crea una molécula usando este átomo existente' y el modelo generará código modular impecable sin romper la arquitectura.",
+                initInteractive: (container) => {
+                    container.innerHTML = `
+                        <div class="flex flex-col h-full justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-2">Inspector de Niveles</h3>
+                                <div class="grid grid-cols-3 gap-1 bg-slate-200 p-1 rounded-lg text-xs font-bold mb-3">
+                                    <button onclick="inspectAtomic('atomo')" id="btn-at-atom" class="py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all">Átomos</button>
+                                    <button onclick="inspectAtomic('molecula')" id="btn-at-mol" class="py-1.5 rounded-md text-center text-slate-600 transition-all">Moléculas</button>
+                                    <button onclick="inspectAtomic('organismo')" id="btn-at-org" class="py-1.5 rounded-md text-center text-slate-600 transition-all">Organismo</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-white rounded-xl border border-slate-200 p-4 flex-1">
+                                <div class="w-full max-w-[240px] border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-3 shadow-md transition-all duration-300" id="card-atomic-body">
+                                    <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 border border-slate-300/60" id="atom-avatar">
+                                        <i class="fa-solid fa-user text-xl"></i>
+                                    </div>
+                                    <div class="text-center space-y-1" id="molecule-info">
+                                        <h4 class="font-bold text-sm text-slate-800">Diego Zárate</h4>
+                                        <p class="text-[10px] font-bold text-sky-500 uppercase">Profesor 4Geeks</p>
+                                    </div>
+                                    <button class="w-full bg-[#ffb718] text-slate-950 font-extrabold text-xs py-2 rounded-lg" id="atom-btn">
+                                        Seguir Perfil
+                                    </button>
+                                </div>
+                                <span class="text-[10px] font-bold text-slate-400 mt-4 uppercase tracking-widest" id="atomic-inspector-label">Selecciona una categoría de análisis</span>
+                            </div>
+                        </div>
+                    `;
+                    window.inspectAtomic = (level) => {
+                        const btnAtom = document.getElementById('btn-at-atom');
+                        const btnMol = document.getElementById('btn-at-mol');
+                        const btnOrg = document.getElementById('btn-at-org');
+                        const elAvatar = document.getElementById('atom-avatar');
+                        const elInfo = document.getElementById('molecule-info');
+                        const elBtn = document.getElementById('atom-btn');
+                        const elCard = document.getElementById('card-atomic-body');
+                        const label = document.getElementById('atomic-inspector-label');
+
+                        btnAtom.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnMol.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+                        btnOrg.className = "py-1.5 rounded-md text-center text-slate-600 transition-all";
+
+                        elAvatar.className = "w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 border border-slate-300/60";
+                        elInfo.className = "text-center space-y-1";
+                        elBtn.className = "w-full bg-[#ffb718] text-slate-950 font-extrabold text-xs py-2 rounded-lg";
+                        elCard.className = "w-full max-w-[240px] border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-3 shadow-md transition-all duration-300";
+
+                        if (level === 'atomo') {
+                            btnAtom.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            elAvatar.className += " ring-4 ring-pink-500";
+                            elBtn.className += " ring-4 ring-pink-500";
+                            label.innerHTML = `<span class="text-pink-600 font-black">Átomos destacados:</span> Avatar (Img) e Botón (Button). Elementos base indivisibles.`;
+                        } else if (level === 'molecula') {
+                            btnMol.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            elInfo.className += " border-2 border-dashed border-emerald-500 p-2 rounded-lg bg-emerald-50/40";
+                            label.innerHTML = `<span class="text-emerald-600 font-black">Molécula destacada:</span> Bloque de Información (Une título + subtítulo para dar un sentido único).`;
+                        } else {
+                            btnOrg.className = "py-1.5 rounded-md text-center bg-white text-slate-900 shadow-sm transition-all";
+                            elCard.className += " ring-4 ring-indigo-500 scale-105";
+                            label.innerHTML = `<span class="text-indigo-600 font-black">Organismo destacado:</span> Tarjeta de Usuario Completa (Combina átomos y moléculas en un componente funcional).`;
+                        }
+                    };
+                }
+            }
+        ];
+
+        // Estado del visualizador
+        let activeSlideIndex = 0;
+
+        // Elementos de la interfaz
+        const slideMenu = document.getElementById('slide-menu');
+        const slideCategory = document.getElementById('slide-category');
+        const slideNumberBadge = document.getElementById('slide-number-badge');
+        const slideTitle = document.getElementById('slide-title');
+        const slideDescription = document.getElementById('slide-description');
+        const slideIaExplanation = document.getElementById('slide-ia-explanation');
+        const interactiveContainer = document.getElementById('interactive-card-container');
+        const slideProgressText = document.getElementById('slide-progress');
+        
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        // Construye el menú de la barra lateral izquierda
+        function buildMenu() {
+            slideMenu.innerHTML = '';
+            slidesData.forEach((slide, index) => {
+                const button = document.createElement('button');
+                button.className = `w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all ${
+                    index === activeSlideIndex 
+                        ? 'bg-[#ffb718] text-slate-950 font-bold' 
+                        : 'hover:bg-slate-800/60 text-slate-300'
+                }`;
+                button.onclick = () => loadSlide(index);
+                
+                button.innerHTML = `
+                    <span class="font-mono text-xs opacity-60">${slide.number}.</span>
+                    <span class="text-xs truncate">${slide.title}</span>
+                `;
+                slideMenu.appendChild(button);
+            });
+        }
+
+        // Carga una diapositiva en pantalla
+        function loadSlide(index) {
+            if (index < 0 || index >= slidesData.length) return;
+            activeSlideIndex = index;
+            
+            const slide = slidesData[activeSlideIndex];
+            
+            // Actualiza contenido de texto
+            slideCategory.innerText = slide.category;
+            slideNumberBadge.innerText = `${slide.number}.`;
+            slideTitle.innerText = slide.title;
+            slideDescription.innerText = slide.description;
+            slideIaExplanation.innerText = slide.ia;
+            slideProgressText.innerText = `Slide ${slide.number} de ${slidesData.length}`;
+            
+            // Lanza el simulador interactivo exclusivo
+            interactiveContainer.innerHTML = '';
+            slide.initInteractive(interactiveContainer);
+            
+            // Configura estado de botones de control
+            btnPrev.disabled = activeSlideIndex === 0;
+            btnNext.disabled = activeSlideIndex === slidesData.length - 1;
+            
+            // Reconstruye el menú para refrescar la selección activa
+            buildMenu();
+        }
+
+        // Eventos de los botones inferiores
+        btnPrev.onclick = () => {
+            if (activeSlideIndex > 0) loadSlide(activeSlideIndex - 1);
+        };
+        btnNext.onclick = () => {
+            if (activeSlideIndex < slidesData.length - 1) loadSlide(activeSlideIndex + 1);
+        };
+
+        // Soporte para navegación con las teclas de dirección del teclado
+        window.onkeydown = (e) => {
+            if (e.key === 'ArrowLeft' && activeSlideIndex > 0) {
+                loadSlide(activeSlideIndex - 1);
+            } else if (e.key === 'ArrowRight' && activeSlideIndex < slidesData.length - 1) {
+                loadSlide(activeSlideIndex + 1);
+            }
+        };
+
+        // Inicialización al cargar la ventana
+        window.onload = () => {
+            loadSlide(0);
+        };
+    </script>
+</body>
+</html>
